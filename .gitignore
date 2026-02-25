@@ -131,7 +131,7 @@ assets/
 docs/
 
 # Source code
-src/
+#src/
 
 # Test files
 test/
