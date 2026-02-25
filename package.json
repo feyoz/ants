@@ -1,0 +1,38 @@
+{
+  "name": "micro-ant-ecosystem",
+  "version": "1.0.0",
+  "description": "3D ant colony simulation with interactive tools and advanced parameter tuning",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build step required - this is a static web application'",
+    "test": "echo 'No tests configured - add your testing framework'"
+  },
+  "keywords": [
+    "ant",
+    "simulation",
+    "ecology",
+    "threejs",
+    "webgl",
+    "interactive",
+    "sandbox"
+  ],
+  "author": "Micro Ant Ecosystem Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/micro-ant-ecosystem.git"
+  },
+  "homepage": "https://your-username.github.io/micro-ant-ecosystem/",
+  "bugs": {
+    "url": "https://github.com/your-username/micro-ant-ecosystem/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "category": "simulation"
+}

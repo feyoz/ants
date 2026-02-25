@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アリのミクロ生態系 - Micro Ant Ecosystem</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <iframe id="background-frame" src="https://ja.wikipedia.org/wiki/アリ"></iframe>
+
+    <div id="control-panel">
+        <div id="panel-header">
+            <h3 data-i18n="panelTitle">⚙️ アリのミクロ生態サンドボックス</h3>
+            <div class="lang-switcher">
+                <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">JP</button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">ZH</button>
+            </div>
+            <div id="toggle-btn">▽</div>
+        </div>
+        <div id="panel-content">
+            <div class="control-group">
+                <input type="text" id="bg-url-input" value="https://ja.wikipedia.org/wiki/アリ">
+                <button id="btn-set-bg" class="btn btn-small" data-i18n="loadBtn">読込</button>
+            </div>
+            <div class="divider"></div>
+
+            <div class="control-group">
+                <select id="ant-type-select" style="flex:1;">
+                    <option value="-1" data-i18n="randomSpecies">🎲 ランダム種</option>
+                    <option value="0" data-i18n="blackAnt">🐜️ クロオオアリ</option>
+                    <option value="1" data-i18n="redAnt">🔴 アカヒアリ</option>
+                    <option value="2" data-i18n="brownAnt">🫡️ オオハリアリ</option>
+                </select>
+                <input type="number" id="ant-count-input" value="3" min="1" max="1000" style="width: 50px; text-align: center;">
+            </div>
+            <div class="control-group" style="justify-content:center; gap:6px; margin-top:-2px;">
+                <button class="quick-btn" data-count-preset="30">30</button>
+                <button class="quick-btn" data-count-preset="80">80</button>
+                <button class="quick-btn" data-count-preset="150">150</button>
+                <button class="quick-btn" id="btn-debug-toggle" data-i18n="debugOff">デバッグ: OFF</button>
+            </div>
+            <button id="btn-add" class="btn btn-full btn-add" data-i18n="releaseAnts">🚀 アリの群れを放つ</button>
+            <button id="btn-spider" class="btn btn-full btn-spider" data-i18n="dropSpider">🕷️ タランチュラ投下</button>
+            
+            <div class="divider"></div>
+            <div style="font-size: 12px; color: #666; margin-bottom: 5px; text-align: center;" data-i18n="godTools">👇 神のツール 👇</div>
+            <div class="tool-bar">
+                <button class="btn btn-tool active" data-tool="none" data-i18n="toolObserve">🖱️ 観察</button>
+                <button class="btn btn-tool" data-tool="swatter" data-i18n="toolSwat">🎯 打退</button>
+                <button class="btn btn-tool" data-tool="sugar" data-i18n="toolFeed">🍬 給餵</button>
+                <button class="btn btn-tool" data-tool="phero" data-i18n="toolPhero">🖌️ 誘導(ドラッグ)</button>
+                <button class="btn btn-tool" data-tool="rock" data-i18n="toolRock">🧸 岩石(ドラッグ)</button>
+            </div>
+            
+
+            <div id="advanced-tuning-panel" class="adv-panel collapsed">
+                <div class="adv-panel-header" id="advanced-tuning-toggle">
+                    <span data-i18n="advPanelTitle">🧪 高度パラメータパネル（非表示）</span>
+                    <span id="advanced-tuning-toggle-icon">▶</span>
+                </div>
+                <div class="adv-panel-body">
+                    <div id="advanced-tuning-body"></div>
+                    <div class="adv-mini-actions">
+                        <button class="quick-btn" id="btn-tuning-preset-sim" data-i18n="presetSim">シミュレーション</button>
+                        <button class="quick-btn" id="btn-tuning-preset-balanced" data-i18n="presetBalanced">バランス</button>
+                        <button class="quick-btn" id="btn-tuning-preset-fun" data-i18n="presetFun">爽急</button>
+                    </div>
+                    <div class="adv-mini-actions">
+                        <button class="quick-btn" id="btn-tuning-reset" data-i18n="resetParams">現在のパラメータをリセット</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stats"><span data-i18n="statsAnts">アリ</span>: <span id="alive-count">0</span> | <span data-i18n="statsGraves">墓地</span>: <span id="dead-count">0</span></div>
+            <div id="debug-mini">FPS: -- | フェロモン: 0 | ツール: 観察</div>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="src/js/i18n.js"></script>
+    <script src="src/js/simulation.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => applyI18n());</script>
+</body>
+</html>
